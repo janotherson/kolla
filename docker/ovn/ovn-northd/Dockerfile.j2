@@ -7,6 +7,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% block ovn_northd_install %}
+
 {% if base_package_type == 'rpm' %}
     {% set ovn_northd_packages = [
         'openvswitch-ovn-central',
@@ -19,6 +21,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% endif %}
 {{ macros.install_packages(ovn_northd_packages | customizable("packages")) }}
+
+{% endblock %}
 
 COPY extend_start.sh /usr/local/bin/kolla_ovn_extend_start
 RUN chmod 644 /usr/local/bin/kolla_ovn_extend_start
